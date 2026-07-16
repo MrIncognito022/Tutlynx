@@ -1,0 +1,2 @@
+<?php /* Template Name: Student Login */ get_header(); ?><main id="main"><section class="section"><div class="container narrow empty-state"><p class="eyebrow">Student area</p><h1><?php the_title(); ?></h1><p>This page is ready to connect to a learning management system or student portal. No login system is currently enabled.</p><?php while ( have_posts() ) { the_post(); the_content(); } ?><a class="button button-secondary" href="<?php echo esc_url( home_url( '/' ) ); ?>">Return home</a></div></section></main><?php get_footer(); ?>
+

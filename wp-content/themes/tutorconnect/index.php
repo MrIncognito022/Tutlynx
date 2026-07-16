@@ -1,0 +1,2 @@
+<?php get_header(); ?><main id="main" class="section"><div class="container"><header class="archive-header"><h1><?php esc_html_e( 'Latest articles', 'tutorconnect' ); ?></h1></header><div class="post-grid"><?php if ( have_posts() ) { while ( have_posts() ) { the_post(); get_template_part( 'template-parts/content', 'post' ); } } else { get_template_part( 'template-parts/content', 'none' ); } ?></div><?php tutorconnect_posts_navigation(); ?></div></main><?php get_footer(); ?>
+

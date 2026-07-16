@@ -1,0 +1,2 @@
+<?php $curricula = array( 'IGCSE', 'GCSE', 'Cambridge', 'IB', 'Edexcel', 'AQA', 'OCR', 'American Curriculum', 'Pakistani Boards', 'Indian Boards' ); ?>
+<section class="curricula-section" aria-labelledby="curricula-title"><div class="container"><p class="eyebrow">Curricula we support</p><h2 id="curricula-title">Learning support that matches your child’s programme</h2><ul><?php foreach ( $curricula as $curriculum ) : ?><li><?php echo esc_html( $curriculum ); ?></li><?php endforeach; ?></ul></div></section>

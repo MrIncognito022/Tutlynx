@@ -1,0 +1,2 @@
+<section class="section section-tint"><div class="container"><div class="section-heading"><div><p class="eyebrow">Reviews</p><h2>Share genuine student experiences</h2></div><p>This section is ready for verified feedback once permission has been received to publish it.</p></div><div class="testimonial-placeholder"><p>“Add a genuine testimonial here. Avoid publishing names, photos, or details without consent.”</p><span>Placeholder — replace before launch</span></div></div></section>
+

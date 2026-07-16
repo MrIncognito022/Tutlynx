@@ -1,0 +1,7 @@
+{
+  "$schema":"https://schemas.wp.org/trunk/theme.json",
+  "version":3,
+  "settings":{"appearanceTools":true,"layout":{"contentSize":"760px","wideSize":"1180px"},"color":{"palette":[{"slug":"navy","color":"#102a43","name":"Navy"},{"slug":"teal","color":"#0e7490","name":"Teal"},{"slug":"gold","color":"#d6a84b","name":"Gold"},{"slug":"soft","color":"#f4f7f9","name":"Soft neutral"}]},"typography":{"fluid":true}},
+  "styles":{"spacing":{"blockGap":"1.25rem"}}
+}
+

@@ -1,0 +1,2 @@
+<article id="post-<?php the_ID(); ?>" <?php post_class( 'entry-page' ); ?>><header class="page-header"><div class="container"><p class="eyebrow"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></p><h1><?php the_title(); ?></h1><?php if ( has_excerpt() ) : ?><p class="lead"><?php echo esc_html( get_the_excerpt() ); ?></p><?php endif; ?></div></header><?php if ( has_post_thumbnail() ) : ?><div class="container page-featured"><?php the_post_thumbnail( 'full' ); ?></div><?php endif; ?><div class="container entry-content"><?php the_content(); wp_link_pages(); ?></div></article>
+

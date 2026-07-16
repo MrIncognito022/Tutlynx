@@ -1,0 +1,1 @@
+<section class="benefit-strip" aria-label="<?php esc_attr_e( 'Lesson benefits', 'tutorconnect' ); ?>"><div class="container"><ul><?php foreach ( array( 'Experienced Tutors', 'One-to-One Lessons', 'Flexible Timings', 'Multiple Curricula', 'Parent Progress Updates' ) as $item ) { echo '<li>' . tutorconnect_icon( 'check' ) . esc_html( $item ) . '</li>'; } ?></ul></div></section>
