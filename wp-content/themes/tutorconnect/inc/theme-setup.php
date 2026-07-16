@@ -11,11 +11,6 @@ function tutorconnect_theme_setup() {
 	add_editor_style( 'assets/css/editor.css' );
 	add_theme_support( 'custom-logo', array( 'height' => 64, 'width' => 240, 'flex-height' => true, 'flex-width' => true ) );
 	add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script', 'navigation-widgets' ) );
-	register_nav_menus( array(
-		'primary' => __( 'Primary Menu', 'tutorconnect' ),
-		'footer'  => __( 'Footer Menu', 'tutorconnect' ),
-		'legal'   => __( 'Legal Menu', 'tutorconnect' ),
-	) );
 }
 add_action( 'after_setup_theme', 'tutorconnect_theme_setup' );
 
@@ -27,11 +22,3 @@ function tutorconnect_widgets_init() {
 	) );
 }
 add_action( 'widgets_init', 'tutorconnect_widgets_init' );
-
-function tutorconnect_mobile_register_menu_item( $items, $args ) {
-	if ( isset( $args->theme_location ) && 'primary' === $args->theme_location ) {
-		$items .= '<li class="menu-item menu-register-item"><button type="button" data-register-open>' . esc_html__( 'Register', 'tutorconnect' ) . '</button></li>';
-	}
-	return $items;
-}
-add_filter( 'wp_nav_menu_items', 'tutorconnect_mobile_register_menu_item', 10, 2 );

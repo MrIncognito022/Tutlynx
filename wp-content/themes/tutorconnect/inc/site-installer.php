@@ -52,26 +52,6 @@ function tutorconnect_install_page( $title, $slug, $template = 'default' ) {
 }
 
 /**
- * Add missing page links to a menu without duplicating existing items.
- */
-function tutorconnect_populate_menu( $menu_id, $page_ids ) {
-	$existing = wp_get_nav_menu_items( $menu_id );
-	$linked   = array();
-	if ( $existing ) {
-		foreach ( $existing as $item ) { $linked[] = (int) $item->object_id; }
-	}
-	foreach ( array_filter( $page_ids ) as $page_id ) {
-		if ( in_array( (int) $page_id, $linked, true ) ) { continue; }
-		wp_update_nav_menu_item( $menu_id, 0, array(
-			'menu-item-object-id' => (int) $page_id,
-			'menu-item-object'    => 'page',
-			'menu-item-type'      => 'post_type',
-			'menu-item-status'    => 'publish',
-		) );
-	}
-}
-
-/**
  * Build the complete starter site. Existing page content is never overwritten.
  */
 function tutorconnect_install_site() {
@@ -93,41 +73,22 @@ function tutorconnect_install_site() {
 	}
 	if ( $pages['blog'] ) { update_option( 'page_for_posts', (int) $pages['blog'] ); }
 
-	$primary = wp_get_nav_menu_object( 'Tutlynx Primary' );
-	if ( ! $primary ) { $primary = wp_create_nav_menu( 'Tutlynx Primary' ); }
-	if ( ! is_wp_error( $primary ) ) {
-		$primary_id = is_object( $primary ) ? (int) $primary->term_id : (int) $primary;
-		tutorconnect_populate_menu( $primary_id, array( $pages['home'], $pages['about'], $pages['subjects'], $pages['how-it-works'], $pages['pricing'], $pages['contact'] ) );
-	}
-
-	$footer = wp_get_nav_menu_object( 'Tutlynx Footer' );
-	if ( ! $footer ) { $footer = wp_create_nav_menu( 'Tutlynx Footer' ); }
-	if ( ! is_wp_error( $footer ) ) {
-		$footer_id = is_object( $footer ) ? (int) $footer->term_id : (int) $footer;
-		tutorconnect_populate_menu( $footer_id, array( $pages['home'], $pages['about'], $pages['subjects'], $pages['contact'] ) );
-	}
-
-	$locations = get_theme_mod( 'nav_menu_locations', array() );
-	if ( isset( $primary_id ) ) { $locations['primary'] = $primary_id; }
-	if ( isset( $footer_id ) ) { $locations['footer'] = $footer_id; }
-	set_theme_mod( 'nav_menu_locations', $locations );
-
 	tutorconnect_register_subject_post_type();
 	flush_rewrite_rules();
-	update_option( 'tutorconnect_setup_version', '1.9.0' );
+	update_option( 'tutorconnect_setup_version', '1.9.1' );
 	set_transient( 'tutorconnect_setup_complete', 1, 60 );
 }
 add_action( 'after_switch_theme', 'tutorconnect_install_site' );
 
 /** Run once after an in-place update of an already active theme. */
 function tutorconnect_maybe_install_site() {
-	if ( '1.9.0' !== get_option( 'tutorconnect_setup_version' ) ) { tutorconnect_install_site(); }
+	if ( '1.9.1' !== get_option( 'tutorconnect_setup_version' ) ) { tutorconnect_install_site(); }
 }
 add_action( 'admin_init', 'tutorconnect_maybe_install_site' );
 
 function tutorconnect_setup_notice() {
 	if ( ! get_transient( 'tutorconnect_setup_complete' ) ) { return; }
 	delete_transient( 'tutorconnect_setup_complete' );
-	echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Tutlynx setup is complete. Pages, menus, homepage, blog, and Subjects are ready.', 'tutorconnect' ) . '</p></div>';
+	echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Tutlynx setup is complete. Pages, homepage, blog, and Subjects are ready.', 'tutorconnect' ) . '</p></div>';
 }
 add_action( 'admin_notices', 'tutorconnect_setup_notice' );

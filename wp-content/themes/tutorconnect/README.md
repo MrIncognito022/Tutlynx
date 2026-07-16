@@ -5,7 +5,7 @@ Tutlynx is a classic custom WordPress theme for an international tutoring websit
 ## One-upload production setup
 
 1. Install and activate `tutlynx-theme.zip` under Appearance > Themes > Add New > Upload Theme.
-2. The theme automatically creates all required pages, assigns their templates, builds and assigns the navigation menus, configures the homepage and blog, and enables Subjects.
+2. The theme automatically creates all required pages, assigns their dedicated PHP templates, configures the homepage and blog, and enables Subjects. Header and footer navigation are built directly into the theme and require no menu setup.
 3. Configure any optional contact, hero, tutor, WhatsApp, social, footer, and typography details under Appearance > Customize.
 4. Configure authenticated SMTP delivery and send a test registration before launch. Registration notifications are addressed to `support@tutlynx.com`.
 
