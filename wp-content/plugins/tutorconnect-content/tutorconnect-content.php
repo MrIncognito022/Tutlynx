@@ -1,10 +1,17 @@
 <?php
 /**
- * Plugin Name: TutorConnect Content
- * Description: Portable subject content for the TutorConnect website.
- * Version: 1.0.0
+ * Plugin Name: Tutlynx Content
+ * Plugin URI: https://tutlynx.com/
+ * Description: Portable subject content types for the Tutlynx website.
+ * Version: 1.1.0
+ * Author: Tutlynx
+ * Author URI: https://tutlynx.com/
+ * Requires at least: 6.4
+ * Tested up to: 6.9
  * Requires PHP: 7.4
  * Text Domain: tutorconnect-content
+ * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 function tutorconnect_content_register_subject() {
@@ -26,4 +33,3 @@ add_action( 'init', 'tutorconnect_content_register_subject' );
 function tutorconnect_content_activate() { tutorconnect_content_register_subject(); flush_rewrite_rules(); }
 register_activation_hook( __FILE__, 'tutorconnect_content_activate' );
 register_deactivation_hook( __FILE__, 'flush_rewrite_rules' );
-
