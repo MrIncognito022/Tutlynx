@@ -8,6 +8,34 @@ $subject_defaults = array(
 	array( 'Exam Preparation', 'Turn knowledge into marks with revision plans, practice, and feedback.', '<path d="M7 3h10v18H7zM10 7h4M10 11h4M10 15h2"/><path d="m15 16 1.5 1.5L20 14"/>' ),
 );
 ?>
-<section class="section subjects-section" id="subjects"><div class="container"><div class="section-heading"><div><p class="eyebrow">Subjects that make a difference</p><h2>Expert support for every academic challenge</h2></div><p>Focused lessons follow the student’s curriculum, current level, and pace—so every session has a clear purpose.</p></div><div class="card-grid subjects-grid">
-<?php $subjects = post_type_exists( 'subject' ) ? new WP_Query( array( 'post_type' => 'subject', 'posts_per_page' => 6, 'no_found_rows' => true ) ) : null; if ( $subjects && $subjects->have_posts() ) : while ( $subjects->have_posts() ) : $subjects->the_post(); ?><article class="subject-card"><?php if ( has_post_thumbnail() ) { ?><a class="card-image" href="<?php the_permalink(); ?>"><?php the_post_thumbnail( 'medium_large' ); ?></a><?php } ?><div class="card-body"><h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3><p><?php echo esc_html( get_the_excerpt() ); ?></p><a class="text-link" href="<?php the_permalink(); ?>">Explore subject <?php echo tutorconnect_icon( 'arrow' ); ?></a></div></article><?php endwhile; wp_reset_postdata(); else : foreach ( $subject_defaults as $index => $subject ) : ?><article class="subject-card subject-tone-<?php echo esc_attr( ( $index % 3 ) + 1 ); ?>"><span class="subject-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><?php echo $subject[2]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></svg></span><div class="card-body"><h3><?php echo esc_html( $subject[0] ); ?></h3><p><?php echo esc_html( $subject[1] ); ?></p><button class="text-link register-trigger" type="button" data-register-open>Find a tutor <?php echo tutorconnect_icon( 'arrow' ); ?></button></div></article><?php endforeach; endif; ?>
-</div><div class="section-action"><a class="button button-secondary" href="<?php echo esc_url( tutorconnect_page_url( 'subjects' ) ); ?>">View all subjects <span aria-hidden="true">→</span></a></div></div></section>
+<section class="section subjects-section" id="subjects">
+	<div class="container">
+		<div class="section-heading">
+			<div><p class="eyebrow">Subjects that make a difference</p><h2>Expert support for every academic challenge</h2></div>
+			<p>Focused lessons follow the student’s curriculum, current level, and pace—so every session has a clear purpose.</p>
+		</div>
+		<div class="card-grid subjects-grid">
+			<?php
+			$subjects = post_type_exists( 'subject' ) ? new WP_Query( array( 'post_type' => 'subject', 'posts_per_page' => 6, 'no_found_rows' => true ) ) : null;
+			if ( $subjects && $subjects->have_posts() ) :
+				while ( $subjects->have_posts() ) : $subjects->the_post();
+					$index = $subjects->current_post;
+					$tone  = ( $index % 3 ) + 1;
+					?>
+					<article class="subject-card subject-tone-<?php echo esc_attr( $tone ); ?>">
+						<div class="subject-card-top"><span class="subject-icon subject-letter" aria-hidden="true"><?php echo esc_html( mb_substr( get_the_title(), 0, 1 ) ); ?></span><span class="subject-index"><?php echo esc_html( str_pad( (string) $index + 1, 2, '0', STR_PAD_LEFT ) ); ?></span></div>
+						<div class="card-body"><h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3><p><?php echo esc_html( get_the_excerpt() ); ?></p><a class="text-link" href="<?php the_permalink(); ?>"><span>Explore subject</span><?php echo tutorconnect_icon( 'arrow' ); ?></a></div>
+					</article>
+				<?php endwhile; wp_reset_postdata();
+			else :
+				foreach ( $subject_defaults as $index => $subject ) : ?>
+					<article class="subject-card subject-tone-<?php echo esc_attr( ( $index % 3 ) + 1 ); ?>">
+						<div class="subject-card-top"><span class="subject-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><?php echo $subject[2]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></svg></span><span class="subject-index"><?php echo esc_html( str_pad( (string) $index + 1, 2, '0', STR_PAD_LEFT ) ); ?></span></div>
+						<div class="card-body"><h3><?php echo esc_html( $subject[0] ); ?></h3><p><?php echo esc_html( $subject[1] ); ?></p><button class="text-link register-trigger" type="button" data-register-open><span>Find a tutor</span><?php echo tutorconnect_icon( 'arrow' ); ?></button></div>
+					</article>
+				<?php endforeach;
+			endif; ?>
+		</div>
+		<div class="section-action"><a class="button button-secondary" href="<?php echo esc_url( tutorconnect_page_url( 'subjects' ) ); ?>">View all subjects <span aria-hidden="true">→</span></a></div>
+	</div>
+</section>
